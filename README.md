@@ -7,12 +7,15 @@
    cd backend
    npm install
    ```
-2. Add your MongoDB URI and Firebase Project ID to `.env`:
+2. Add your MongoDB URI and Firebase config to `.env`:
    ```env
    MONGODB_URI=your_mongodb_uri_here
    FIREBASE_PROJECT_ID=your_firebase_project_id_here
+   FIREBASE_SERVICE_ACCOUNT_KEY={"type":"service_account",...}
+   CORS_ORIGINS=https://habitforge-webapp.vercel.app,http://localhost:5173
    ```
-   - For Firebase Admin, use a service account or application default credentials.
+   - `FIREBASE_SERVICE_ACCOUNT_KEY` should be a one-line JSON string for the Firebase service account.
+   - If `FIREBASE_SERVICE_ACCOUNT_KEY` is missing, the app falls back to Application Default Credentials.
 
 3. Start the server:
    ```sh
