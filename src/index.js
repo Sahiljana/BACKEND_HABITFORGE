@@ -197,6 +197,13 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, timestamp: new Date().toISOString() });
 });
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    message: 'HabitForge Backend is running',
+    health: '/api/health',
+  });
+});
+
 app.use((err, req, res, next) => {
   if (err.message === 'Not allowed by CORS') {
     return res.status(403).json({ error: err.message });
